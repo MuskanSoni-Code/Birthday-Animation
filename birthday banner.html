@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+    /* Reset and basic styles */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+        font-family: 'Roboto', sans-serif;
+        background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+    /* Container */
+    .container {
+        text-align: center;
+        color: #a629e4;
+        animation: fadeIn 2s ease-in-out;
+    }
+    h1 {
+        font-family: 'Pacifico', cursive;
+        font-size: 3rem;
+        animation: float 3s ease-in-out infinite;
+    }
+    p {
+        font-size: 1.2rem;
+        margin: 20px 0;
+        animation: fadeInText 3s ease-in-out forwards;
+    }
+    /* Button */
+    .btn {
+        display: inline-block;
+        padding: 12px 30px;
+        margin-top: 20px;
+        font-size: 1rem;
+        color: #fff;
+        background: #ff4b1f;
+        background: linear-gradient(to right, #ff4b1f, #ff9068);
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .btn:hover {
+        transform: scale(1.1);
+        box-shadow: 0 0 20px rgba(255,255,255,0.5);
+    }
+    /* Floating animation */
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-15px); }
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.8); }
+        to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes fadeInText {
+        0% { opacity: 0; transform: translateY(20px); }
+        100% { opacity: 1; transform: translateY(0); }
+    }
+    /* Confetti */
+    .confetti {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background: #fff;
+        top: 0;
+        animation: confettiFall 5s linear infinite;
+        opacity: 0.7;
+    }
+    @keyframes confettiFall {
+        0% { transform: translateY(0) rotate(0deg); }
+        100% { transform: translateY(100vh) rotate(360deg); }
+    }
+    .ms{
+        margin-top: 30%;
+        color: rgb(232, 24, 149);
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>🎉 Happy Birthday🎉</h1>
+    <p>Wishing you a very Happy Birthday filled with happiness, laughter, and endless fun! 🌟</p>
+    <button class="btn" onclick="playConfetti()">Celebrate 🎈</button>
+</div>
+<h2 class="ms">-By Muskan Soni</h2>
+<script>
+    function playConfetti() {
+        for(let i = 0; i < 100; i++) {
+            const confetti = document.createElement('div');
+            confetti.classList.add('confetti');
+            confetti.style.left = Math.random() * window.innerWidth + 'px';
+            confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
+            confetti.style.animationDuration = (2 + Math.random() * 3) + 's';
+            document.body.appendChild(confetti);
+            setTimeout(() => confetti.remove(), 5000);
+        }
+    }
+</script>
+    
+</body>
+</html>
